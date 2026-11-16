@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Masini - abordare cu folosirea de obiecte</title>
+    <style>
+        form { font-size: 60%; margin: 10px 0; }
+        input { font-size: 100%; margin-right: 10px; }
+        input[type=number] { width: 6em; }
+        button { font-size: 100%; }
+    </style>
+	<script>
+// "masina" JS
+function loadMjs(){
+var mJS = {tip : "Dacia", model : "Logan", culoare : "verde", anFab : 2012};
+document.getElementById("mjs").innerHTML = 
+"<ul>"+
+"<li>Tip: " + mJS.tip +"</li>" +
+"<li>Model: "  + mJS.model +"</li>" +
+"<li>Culoare: "  + mJS.culoare + "</li>" +
+"<li>An fabricatie: "  + mJS.anFab + "</li>" +
+"</ul>";
+}
+
+// afisare si stergere, scrise o singura data, cu depozitul ca parametru
+function afiseaza(depozit, idSectiune){
+    var s = document.getElementById(idSectiune);
+    var text = depozit.getItem("masina");
+    if (text) {
+        var m = JSON.parse(text);
+        s.innerHTML =
+        "<ul>"+
+        "<li>Tip: " + m.tip + "</li>" +
+        "<li>Model: " + m.model + "</li>" +
+        "<li>Culoare: " + m.culoare + "</li>" +
+        "<li>An fabricatie: " + m.anFab + "</li>" +
+        "</ul>";
+    } else {
+        s.innerHTML = "<p>Nicio mașină salvată</p>";
+    }
+}
+
+function sterge(depozit, idSectiune){
+    depozit.removeItem("masina");
+    afiseaza(depozit, idSectiune);
+}
+
+// citeste formularul cu sufixul dat (L sau S) si intoarce obiectul masina
+function citesteMasina(sufix){
+    return {
+        tip : document.getElementById("tip" + sufix).value,
+        model : document.getElementById("model" + sufix).value,
+        culoare : document.getElementById("culoare" + sufix).value,
+        anFab : Number(document.getElementById("an" + sufix).value)
+    };
+}
+
+// "masina" LS
+function loadMls(){
+    var masinaL = citesteMasina("L");
+    localStorage.setItem("masina", JSON.stringify(masinaL));
+    afiseaza(localStorage, "mls");
+    return false;
+}
+
+// "masina" SS
+function loadMss(){
+    var masinaS = citesteMasina("S");
+    sessionStorage.setItem("masina", JSON.stringify(masinaS));
+    afiseaza(sessionStorage, "mss");
+    return false;
+}
+
+function laIncarcare(){
+    afiseaza(localStorage, "mls");
+    afiseaza(sessionStorage, "mss");
+}
+</script>
+</head>
+<body onload="laIncarcare()">
+<div style="background-color:LimeGreen;color:white;font-size:200%" onclick="loadMjs()">
+<p>Masina JavaScript</p>
+	<div id="mjs"></div>
+	</div>
+
+<div style="background-color:ForestGreen;color:white;font-size:200%">
+	<p>Masina Local Storage</p>
+	<form onsubmit="return loadMls()">
+		<label for="tipL">Tip</label> <input id="tipL" required>
+		<label for="modelL">Model</label> <input id="modelL" required>
+		<label for="culoareL">Culoare</label> <input id="culoareL" required>
+		<label for="anL">An fabricație</label> <input id="anL" type="number" min="1900" max="2100" required>
+		<button type="submit">Salvează</button>
+		<button type="button" onclick="sterge(localStorage, 'mls')">Șterge</button>
+	</form>
+	<div id="mls"></div>
+	</div>
+
+<div style="background-color:SeaGreen;color:white;font-size:200%">
+	<p>Masina Session Storage</p>
+	<form onsubmit="return loadMss()">
+		<label for="tipS">Tip</label> <input id="tipS" required>
+		<label for="modelS">Model</label> <input id="modelS" required>
+		<label for="culoareS">Culoare</label> <input id="culoareS" required>
+		<label for="anS">An fabricație</label> <input id="anS" type="number" min="1900" max="2100" required>
+		<button type="submit">Salvează</button>
+		<button type="button" onclick="sterge(sessionStorage, 'mss')">Șterge</button>
+	</form>
+	<div id="mss"></div>
+	</div>
+
+<p><a href="index.html">Înapoi la laboratorul 7</a></p>
+</body>
+</html>

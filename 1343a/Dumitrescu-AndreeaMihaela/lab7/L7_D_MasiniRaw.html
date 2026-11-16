@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <title>Masini - abordare "bruta"</title>
+    <style>
+        form { font-size: 60%; margin: 10px 0; }
+        input { font-size: 100%; margin-right: 10px; }
+        button { font-size: 100%; }
+    </style>
+	<script>
+// "masina" JS
+function loadMjs(){
+document.getElementById("mjs").innerHTML = 
+"<ul>"+
+"<li>Tip:  Dacia</li>" +
+"<li>Model:  Logan</li>" +
+"<li>Culoare:  verde</li>" +
+"</ul>";
+}
+
+// afișarea unei mașini salvate (depozit = localStorage sau sessionStorage)
+function afiseaza(depozit, idSectiune){
+    var s = document.getElementById(idSectiune);
+    if (depozit.getItem("tip")) {
+        s.innerHTML =
+        "<ul>"+
+        "<li>Tip: " + depozit.getItem("tip") + "</li>" +
+        "<li>Model: " + depozit.getItem("model") + "</li>" +
+        "<li>Culoare: " + depozit.getItem("culoare") + "</li>" +
+        "</ul>";
+    } else {
+        s.innerHTML = "<p>Nicio mașină salvată</p>";
+    }
+}
+
+function sterge(depozit, idSectiune){
+    depozit.removeItem("tip");
+    depozit.removeItem("model");
+    depozit.removeItem("culoare");
+    afiseaza(depozit, idSectiune);
+}
+
+// "masina" LS
+function salveazaMls(){
+    localStorage.setItem("tip", document.getElementById("tipL").value);
+    localStorage.setItem("model", document.getElementById("modelL").value);
+    localStorage.setItem("culoare", document.getElementById("culoareL").value);
+    afiseaza(localStorage, "mls");
+    return false;
+}
+
+// "masina" SS
+function salveazaMss(){
+    sessionStorage.setItem("tip", document.getElementById("tipS").value);
+    sessionStorage.setItem("model", document.getElementById("modelS").value);
+    sessionStorage.setItem("culoare", document.getElementById("culoareS").value);
+    afiseaza(sessionStorage, "mss");
+    return false;
+}
+
+function laIncarcare(){
+    afiseaza(localStorage, "mls");
+    afiseaza(sessionStorage, "mss");
+}
+</script>
+</head>
+<body onload="laIncarcare()">
+<div style="background-color:LimeGreen;color:white;font-size:200%" onclick="loadMjs()">
+<p>Masina JavaScript</p>
+	<div id="mjs"></div>
+	</div>
+
+<div style="background-color:ForestGreen;color:white;font-size:200%">
+	<p>Masina Local Storage</p>
+	<form onsubmit="return salveazaMls()">
+		<label for="tipL">Tip</label> <input id="tipL" required>
+		<label for="modelL">Model</label> <input id="modelL" required>
+		<label for="culoareL">Culoare</label> <input id="culoareL" required>
+		<button type="submit">Salvează</button>
+		<button type="button" onclick="sterge(localStorage, 'mls')">Șterge</button>
+	</form>
+	<div id="mls"></div>
+	</div>
+
+<div style="background-color:SeaGreen;color:white;font-size:200%">
+	<p>Masina Session Storage</p>
+	<form onsubmit="return salveazaMss()">
+		<label for="tipS">Tip</label> <input id="tipS" required>
+		<label for="modelS">Model</label> <input id="modelS" required>
+		<label for="culoareS">Culoare</label> <input id="culoareS" required>
+		<button type="submit">Salvează</button>
+		<button type="button" onclick="sterge(sessionStorage, 'mss')">Șterge</button>
+	</form>
+	<div id="mss"></div>
+	</div>
+
+<p><a href="index.html">Înapoi la laboratorul 7</a></p>
+</body>
+</html>
